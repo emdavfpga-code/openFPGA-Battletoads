@@ -68,6 +68,12 @@ Taken on an Analogue Pocket.
 
 If you report a problem, please include the Pocket OS version, the core version and where in the game it happens.
 
+## Support
+
+This core is free and always will be. If you'd like to support my Pocket porting work, you can [buy me a coffee](https://buymeacoffee.com/emdavfpgav).
+
+Please also consider supporting srg320, who made the original MiSTer core.
+
 ## Source and credits
 
 The complete source is in [`fpga`](fpga), with a [build guide](docs/BUILD.md). See [CREDITS.md](CREDITS.md) for everyone whose work this builds on. Developed with help from Claude, an AI assistant.
