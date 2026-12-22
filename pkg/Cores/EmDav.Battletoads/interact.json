@@ -1,0 +1,205 @@
+{
+    "interact":  {
+                     "magic":  "APF_VER_1",
+                     "variables":  [
+                                       {
+                                           "name":  "Stereo Mix",
+                                           "id":  2,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000404",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "None",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "25%",
+                                                               "value":  1
+                                                           },
+                                                           {
+                                                               "name":  "50%",
+                                                               "value":  2
+                                                           },
+                                                           {
+                                                               "name":  "100% (mono)",
+                                                               "value":  3
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Pause in Menu",
+                                           "id":  3,
+                                           "type":  "check",
+                                           "enabled":  true,
+                                           "address":  "0x00000408",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "value":  1
+                                       },
+                                       {
+                                           "name":  "Demo Sounds",
+                                           "id":  10,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000418",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Stereo Sound",
+                                           "id":  11,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x0000041C",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Common Coin Mech",
+                                           "id":  12,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000420",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Three Players",
+                                           "id":  13,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000424",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Free Play",
+                                           "id":  14,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000428",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Blood Free Mode",
+                                           "id":  15,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x0000042C",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Credit Retention",
+                                           "id":  16,
+                                           "type":  "list",
+                                           "enabled":  true,
+                                           "address":  "0x00000430",
+                                           "persist":  true,
+                                           "writeonly":  true,
+                                           "defaultval":  0,
+                                           "options":  [
+                                                           {
+                                                               "name":  "Off",
+                                                               "value":  0
+                                                           },
+                                                           {
+                                                               "name":  "On",
+                                                               "value":  1
+                                                           }
+                                                       ]
+                                       },
+                                       {
+                                           "name":  "Service Menu",
+                                           "id":  5,
+                                           "type":  "action",
+                                           "enabled":  true,
+                                           "address":  "0x00000410",
+                                           "value":  1
+                                       },
+                                       {
+                                           "name":  "Reset",
+                                           "id":  6,
+                                           "type":  "action",
+                                           "enabled":  true,
+                                           "address":  "0x00000414",
+                                           "value":  1
+                                       }
+                                   ],
+                     "messages":  [
+
+                                  ]
+                 }
+}
