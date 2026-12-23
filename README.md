@@ -78,6 +78,6 @@ Please also consider supporting srg320, who made the original MiSTer core.
 
 ## Source and credits
 
-The complete source is in [`fpga`](fpga), with a [build guide](docs/BUILD.md). See [CREDITS.md](CREDITS.md) for everyone whose work this builds on. Developed with help from Claude, an AI assistant.
+The complete source is in [`fpga`](fpga), with a [build guide](docs/BUILD.md). See [CREDITS.md](CREDITS.md) for everyone whose work this builds on.
 
 Licensed under [GPL-3.0](LICENSE). The game and its artwork belong to their respective rights holders.
