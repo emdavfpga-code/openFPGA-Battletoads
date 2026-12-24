@@ -402,15 +402,17 @@ module core_top (
     // is open. Same CPU gate as the MiSTer core: the CPU halts only once its memory controller
     // is idle, and display refresh keeps running (BT DISPLAY_SERVICE_PAUSE = 1).
     reg [1:0] inmenu_s = 2'd0;
-    reg user_pause = 1'b0, old_pause_btn = 1'b0, pause_cpu = 1'b0;
+    reg user_pause = 1'b0, old_pause_btn = 1'b0;
+    wire pause_cpu, pause_vbl_n;
     wire pause_btn = joy0[9] | joy1[9] | joy2[9];
     always @(posedge clk_sys) begin
         inmenu_s <= {inmenu_s[0], osnotify_inmenu};
         old_pause_btn <= pause_btn;
         if (core_reset) user_pause <= 1'b0;
         else if (pause_btn && !old_pause_btn) user_pause <= ~user_pause;
-        pause_cpu <= user_pause | (inmenu_s[1] & status[43]);
     end
+    bt_pause_gate u_pause_gate (.clk(clk_sys), .reset(core_reset), .vbl_n(pause_vbl_n),
+        .want(user_pause | (inmenu_s[1] & status[43])), .pause(pause_cpu));
     wire ce_f_cpu, ce_r_cpu, cpu_halted, cpu_pause_ready;
     bt_pause_bridge #(.DISPLAY_SERVICE_PAUSE(1)) u_pause (
         .clk(clk_sys), .reset(core_reset), .pause_req(pause_cpu),
@@ -879,6 +881,7 @@ module core_top (
     // ------------------------------------------------------------------
     wire [ 7:0] bt_r, bt_g, bt_b;
     wire        bt_hs_n, bt_vs_n, bt_hbl_n, bt_vbl_n;
+    assign      pause_vbl_n = bt_vbl_n;
     wire [15:0] audio_l, audio_r;
 
     BT #(.DISPLAY_SERVICE_PAUSE(1), .FG_FAST(1)) u_bt (

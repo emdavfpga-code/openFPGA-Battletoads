@@ -211,6 +211,12 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 	(* preserve, dont_merge *) reg [6:0] VRAM_RST_N_C = 7'd0;
 	always @(posedge CLK2X) VRAM_RST_N_C <= {7{RST_N}};
 	wire BG0_SEL = CPU_ADDR_CLASS[2];
+	// Per-line scroll and priority values, repeated while the CPU is paused.
+	wire [15:0] SCAN_SCROLL0, SCAN_SCROLL1;
+	wire [1:0] SCAN_MODE;
+	bt_raster_hold raster_hold(.clk(CLK), .reset(~RST_N), .vbl_n(VBL_N), .raster_req(raster_req), .held(CPU_HALTED),
+		.mode(DISP_CONTROL[9:8]), .scroll0(SCROLL0), .scroll1(SCROLL1),
+		.mode_o(SCAN_MODE), .scroll0_o(SCAN_SCROLL0), .scroll1_o(SCAN_SCROLL1));
 	wire [7:0] BG0_ROW = LA[21:14] + SCROLL0[15:8];
 	wire [7:0] BG0_COL = LA[11:4] + SCROLL0[7:0];
 	wire [15: 0] BG0_A = LA[3:0] == 4'b0100 ? {BG0_ROW,BG0_COL} : {LA[21:14],LA[11:5],1'b0};
@@ -241,7 +247,7 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 		.SQ_NZ(BG0_SQ_NZ[0]),
 		.SQ_HIGH(BG0_SQ_HIGH[0]),
 		.SCROLL_BASE({raster_addr[21:14],raster_addr[11:5],1'b0}),
-		.SCROLL_OFFSET(SCROLL0),
+		.SCROLL_OFFSET(SCAN_SCROLL0),
 		.SCROLL_TRANSFER(raster_req),
 		
 		.RDY(bank_ready[0]),
@@ -278,7 +284,7 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 		.SQ_NZ(BG0_SQ_NZ[1]),
 		.SQ_HIGH(BG0_SQ_HIGH[1]),
 		.SCROLL_BASE({raster_addr[21:14],raster_addr[11:5],1'b0}),
-		.SCROLL_OFFSET(SCROLL0),
+		.SCROLL_OFFSET(SCAN_SCROLL0),
 		.SCROLL_TRANSFER(raster_req),
 		
 		.RDY(bank_ready[1])
@@ -323,7 +329,7 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 		.SQ_NZ(BG1_SQ_NZ[0]),
 		.SQ_HIGH(BG1_SQ_HIGH[0]),
 		.SCROLL_BASE({raster_addr[21:14],raster_addr[11:5],1'b0}),
-		.SCROLL_OFFSET(SCROLL1),
+		.SCROLL_OFFSET(SCAN_SCROLL1),
 		.SCROLL_TRANSFER(raster_req),
 		
 		.RDY(bank_ready[2]),
@@ -360,7 +366,7 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 		.SQ_NZ(BG1_SQ_NZ[1]),
 		.SQ_HIGH(BG1_SQ_HIGH[1]),
 		.SCROLL_BASE({raster_addr[21:14],raster_addr[11:5],1'b0}),
-		.SCROLL_OFFSET(SCROLL1),
+		.SCROLL_OFFSET(SCAN_SCROLL1),
 		.SCROLL_TRANSFER(raster_req),
 		
 		.RDY(bank_ready[3])
@@ -650,7 +656,7 @@ module BT #(parameter DISPLAY_SERVICE_PAUSE = 0, parameter FG_FAST = 0)
 	bit [ 7:0] PIX_OUT;
     bit [15:0] DISP_CONTROL; wire [2:0] scan_ctrl;
     bt_scan_control scanout_ctrl(CLK,~RST_N,HBL_N && VBL_N,
-        {DISP_CONTROL[15],DISP_CONTROL[9:8]},scan_ctrl);
+        {DISP_CONTROL[15],SCAN_MODE},scan_ctrl);
 	always @(posedge CLK or negedge RST_N) begin
 		bit [7:0] FG0_PIX;
 		bit [7:0] BG0_PIX;

@@ -37,3 +37,49 @@ module bt_scan_control(
 endmodule
 
 
+
+// Pause starts and ends only at the start of vertical blanking. The game clears the visible
+// foreground page just before it swaps pages early in blanking, so a CPU stopped at any other
+// moment could freeze a picture with no sprites.
+module bt_pause_gate(
+    input wire clk, reset, vbl_n, want,
+    output reg pause
+);
+    reg vbl_n_d;
+    always @(posedge clk) begin
+        vbl_n_d <= vbl_n;
+        if(reset) begin pause<=0; vbl_n_d<=0; end
+        else if(vbl_n_d && !vbl_n) pause<=want;
+    end
+endmodule
+
+// The game rewrites the scroll and priority registers during the picture. Record the values
+// each line used, and repeat them while the CPU is halted.
+module bt_raster_hold(
+    input wire clk, reset, vbl_n, raster_req, held,
+    input wire [1:0] mode, input wire [15:0] scroll0, scroll1,
+    output wire [1:0] mode_o, output reg [15:0] scroll0_o, scroll1_o
+);
+    (* ramstyle = "M10K, no_rw_check" *) reg [33:0] lines [0:255];
+    reg [33:0] q;
+    reg [7:0] line;
+    reg [1:0] mode_held;
+    reg req_d, vbl_n_d;
+    wire start = raster_req && !req_d;
+    always @(posedge clk) begin
+        if(start && !held) lines[line] <= {mode,scroll0,scroll1};
+        q <= lines[line];
+    end
+    always @(posedge clk) begin
+        req_d <= raster_req; vbl_n_d <= vbl_n;
+        {scroll0_o,scroll1_o} <= held ? q[31:0] : {scroll0,scroll1};
+        if(reset) begin line<=0; mode_held<=0; req_d<=0; vbl_n_d<=0; end
+        else begin
+            if(!held) mode_held <= mode;
+            else if(start) mode_held <= q[33:32];
+            if(vbl_n_d && !vbl_n) line<=0;
+            else if(start) line<=line+8'd1;
+        end
+    end
+    assign mode_o = held ? mode_held : mode;
+endmodule

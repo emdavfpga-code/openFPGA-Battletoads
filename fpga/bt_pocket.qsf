@@ -786,4 +786,4 @@ set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
 set_global_assignment -name FINAL_PLACEMENT_OPTIMIZATION ALWAYS
 set_global_assignment -name OPTIMIZE_HOLD_TIMING "ALL PATHS"
 set_global_assignment -name ROUTER_REGISTER_DUPLICATION ON
-set_global_assignment -name SEED 4
+set_global_assignment -name SEED 5

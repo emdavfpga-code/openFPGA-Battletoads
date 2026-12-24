@@ -23,12 +23,12 @@ python ../tools/rbf_to_rbf_r.py output_files/bt_pocket.rbf ../pkg/Cores/EmDav.Ba
 
 | | |
 | --- | --- |
-| Fitter seed | 4 |
-| Worst setup slack | +0.149 ns at 85 °C, +0.013 ns at 0 °C (slow models) |
-| Worst hold slack | +0.102 ns |
-| ALMs | 15,541 of 18,480 |
-| M10K blocks | 288 of 308 |
-| `bitstream.rbf_r` SHA-256 | `66ac925f7ad717787b7916e26af65a3d136dd37306e10cd57d10c996a3b7e85e` |
+| Fitter seed | 5 |
+| Worst setup slack | +0.221 ns at 85 °C, +0.341 ns at 0 °C (slow models) |
+| Worst hold slack | +0.126 ns |
+| ALMs | 15,266 of 18,480 |
+| M10K blocks | 289 of 308 |
+| `bitstream.rbf_r` SHA-256 | `34733ef54ed268f48ae6940c6ab805e823259b82713ca36bea39b0ce1029acbd` |
 
 Every constrained path meets setup and hold in all four timing corners. The PSRAM pins are controlled by wait states, and the APF bridge data pins have no published timing, so those are not covered.
 
