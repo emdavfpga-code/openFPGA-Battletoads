@@ -26,6 +26,11 @@
                         "key": "pad_btn_start"
                     },
                     {
+                        "id": 4,
+                        "name": "Not Used",
+                        "key": "pad_btn_x"
+                    },
+                    {
                         "id": 5,
                         "name": "Pause",
                         "key": "pad_btn_y"
