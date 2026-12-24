@@ -1,6 +1,6 @@
 # Battletoads for Analogue Pocket
 
-**v1.0.0 · Pocket port by EmDav**
+**v1.0.1 · Pocket port by EmDav**
 
 ![Battletoads](docs/images/battletoads.png)
 
@@ -38,7 +38,6 @@ The matching MRA is `Assets/battletoads/EmDav.Battletoads/Battletoads.mra`.
 | D-pad | Move |
 | A / B | Attack / jump |
 | Select / Start | Insert credit / start |
-| X | Service menu |
 | Y | Pause |
 
 Buttons can be remapped in the Pocket's controls menu.
@@ -47,7 +46,7 @@ Buttons can be remapped in the Pocket's controls menu.
 
 - **Stereo Mix** and **Pause in Menu**
 - **Cabinet switches:** demo sounds, stereo sound, common coin mech, three players, free play, blood free mode and credit retention
-- **Service Menu** and **Reset**
+- **Service Menu** and **Reset**. To leave the service menu, move down to **RESTART GAME** and press A.
 
 The game's own settings and scores are kept in a save file.
 
@@ -64,7 +63,7 @@ Taken on an Analogue Pocket.
 ## Known limits
 
 - **Sleep is not supported.**
-- **Tested on one Pocket.** Two- and three-player games on the Dock have not been checked.
+- **Lightly tested.** Two- and three-player games on the Dock are reported working by a player.
 
 If you report a problem, please include the Pocket OS version, the core version and where in the game it happens.
 

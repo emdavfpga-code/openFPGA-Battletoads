@@ -891,7 +891,7 @@ module core_top (
         .VCE_R            ( vce_r ),
         .SCE_F            ( sce_f ),
         .SCE_R            ( sce_r ),
-        .SERVICE          ( ~(status[32] | joy0[8] | joy1[8] | joy2[8]) ),
+        .SERVICE          ( ~status[32] ),
         .EADDR            ( bt_eaddr ),
         .EADDR_CANDIDATES ( bt_eaddr_cand ),
         .EADDR_SELECT     ( bt_eaddr_sel ),

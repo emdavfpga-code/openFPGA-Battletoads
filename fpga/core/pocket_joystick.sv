@@ -16,7 +16,7 @@ module pocket_joystick (
     assign joystick[5] = k[5]; // Jump
     assign joystick[6] = k[14]; // Coin
     assign joystick[7] = k[15]; // Start
-    assign joystick[8] = k[6]; // Service Menu
+    assign joystick[8] = 1'b0; // X is unused: the service menu opens only from Core Settings
     assign joystick[9] = k[7]; // Pause
     assign joystick[31:10] = 0;
 endmodule

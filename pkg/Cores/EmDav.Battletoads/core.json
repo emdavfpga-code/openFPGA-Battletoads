@@ -9,8 +9,8 @@
             "description": "Battletoads arcade (Rare, 1994). Based on srg320's MiSTer core",
             "author": "EmDav",
             "url": "https://github.com/emdavfpga-code/openFPGA-Battletoads",
-            "version": "1.0.0",
-            "date_release": "2026-12-22"
+            "version": "1.0.1",
+            "date_release": "2026-12-24"
         },
         "framework": {
             "target_product": "Analogue Pocket",

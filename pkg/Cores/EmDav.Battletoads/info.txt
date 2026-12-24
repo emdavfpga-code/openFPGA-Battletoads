@@ -1,5 +1,5 @@
 Battletoads arcade core for Analogue Pocket
-Version 1.0.0 (2026-12-22)
+Version 1.0.1 (2026-12-24)
 
 Rare arcade board, 1994: TMS34020 CPU, sprite
 scaler, Z80 and BSMT2000 sound.
@@ -16,4 +16,8 @@ own MAME btoads and bsmt2000 sets; see
 Assets/battletoads/common/README.txt.
 
 Controls: A Attack, B Jump, Select Coin,
-Start Start, X Service Menu, Y Pause.
+Start Start, Y Pause.
+
+Service menu: Core Settings > Service Menu.
+To leave it, move down to RESTART GAME and
+press A.

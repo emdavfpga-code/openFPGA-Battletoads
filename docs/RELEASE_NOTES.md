@@ -1,13 +1,10 @@
-## Battletoads for Analogue Pocket v1.0.0
+## Battletoads for Analogue Pocket v1.0.1
 
-First public release. Find it under **Arcade → Battletoads**.
+- **X no longer opens the service menu.** It could be pressed by accident, even when unmapped. The service menu is now only in **Core Settings → Service Menu**.
+- The README explains how to leave the service menu: move down to **RESTART GAME** and press A.
 
-- Based on [srg320's Battletoads core for MiSTer](https://github.com/srg320/Arcade-Battletoads_MiSTer). Pocket port by EmDav.
-- Meets setup and hold timing in all four corners.
-- Cabinet switches, stereo mix, service menu and reset in Core Settings, and a save file for the game's settings and scores.
+Two- and three-player games on the Dock are reported working. Thanks to the player who tested this and reported the button problem!
 
-**No ROMs are included.** Build `btoads.rom` from your own MAME `btoads.zip` and `bsmt2000.zip` with the included tool; see the [README](https://github.com/emdavfpga-code/openFPGA-Battletoads#build-the-rom).
+Your save file and `btoads.rom` from v1.0.0 still work. **No ROMs are included**; see the [README](https://github.com/emdavfpga-code/openFPGA-Battletoads#build-the-rom).
 
-Tested on one Pocket. Two- and three-player games on the Dock have not been checked. Sleep is not supported.
-
-Source: this tag. Licensed under GPL-3.0.
+If you'd like to support this work: https://buymeacoffee.com/emdavfpgav
